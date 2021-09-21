@@ -50,3 +50,21 @@ sudo -u casper casper-client put-deploy \
 ```
 
 Take note of the deploy hash returned from the command above, wait for a few minutes and confirm that your deploy succeeded by searching for it on https://cspr.live/.
+
+## Verify the account info for your validator
+
+Clone the Casper Account Info Contract repo:
+
+```
+cd ~
+git clone https://github.com/make-software/casper-account-info-contract.git
+```
+
+Then get the account information file content:
+
+```
+cd ~/casper-account-info-contract/tools
+./get-account-info.sh --node-address=$NODE_ADDRESS --contract-hash=$ACCOUNT_INFO_CONTRACT_HASH --public_key=$PUBLIC_KEY | jq
+```
+
+You should see the content of your account info file as the output of this command. You can now proceed to CSPR.Live to see your details displayed there: https://cspr.live/validator/YOUR-PUBLIC-KEY
