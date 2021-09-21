@@ -6,7 +6,14 @@ Follow the steps below to identify the details of your validator on the Casper M
 
 * [Right click here](https://casper-account-info-example.make.services/.well-known/casper/account-info.casper-test.json) and select `Save Link As...` (or the proper option for your Browser) to download the sample Casper Account Info Standard file.
 
-* Adapt the file to match your details, and publish it at `https://YOURDOMAIN/.well-known/casper/account-info.casper.json`
+* Adapt the file to match your details, and validate it against the standard schema by pasting it into the lower box here: https://www.jsonschemavalidator.net/s/ltMuxIEq
+  * You should see the `No errors found. JSON validates against the schema` message at the bottom of the page.
+
+* Also make sure it passes the JSON validity checks here: https://jsonlint.com/
+
+**Important:** The checks above are extremely important. If you publish an invalid JSON file, it will not be displayed correctly.
+
+* Then publish it at `https://YOURDOMAIN/.well-known/casper/account-info.casper.json`
   * (If your validator website is at https://mysupercaspervalidator.com, then your account info file should be reachable at `https://mysupercaspervalidator.com/.well-known/casper/account-info.casper.json`)
 
 ## Install the prerequisites
