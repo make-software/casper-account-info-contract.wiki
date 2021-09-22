@@ -1,12 +1,12 @@
-Casper Account Info Contract allows account owners to provide information about themselves to the public by specifying a URL to a [Casper Account Info Standard](https://github.com/make-software/casper-account-info-standard) file.
+Casper Account Info Contract allows account owners to provide information about themselves to the public by specifying their domain name, on which they will host a [Casper Account Info Standard](https://github.com/make-software/casper-account-info-standard) file.
 
-Follow the steps below to identify the details of your validator on the Casper Mainnet. The commands are meant to be run on your Mainnet validator, and are tested on Ubuntu 20.04 LTS.
+Follow the steps below to identify the details of your validator on the **Casper Mainnet**. The commands are meant to be run on your Mainnet validator, and are tested on Ubuntu 20.04 LTS.
 
 ## Prepare your Casper Account Info Standard file
 
 * [Right click here](https://casper-account-info-example.make.services/.well-known/casper/account-info.casper-test.json) and select `Save Link As...` (or the proper option for your Browser) to download the sample Casper Account Info Standard file.
 
-* Adapt the file to match your details, and validate it against the standard schema by pasting it into the lower box here: https://www.jsonschemavalidator.net/s/ltMuxIEq
+* Adapt the file to match your details, and validate it against the standard schema by pasting it into the second box here: https://www.jsonschemavalidator.net/s/ltMuxIEq
   * You should see the `No errors found. JSON validates against the schema` message at the bottom of the page.
 
 * Also make sure it passes the JSON validity checks here: https://jsonlint.com/
@@ -14,7 +14,7 @@ Follow the steps below to identify the details of your validator on the Casper M
 **Important:** The checks above are extremely important. If you publish an invalid JSON file, it will not be displayed correctly.
 
 * Then publish it at `https://YOURDOMAIN/.well-known/casper/account-info.casper.json`
-  * (If your validator website is at https://mysupercaspervalidator.com, then your account info file should be reachable at `https://mysupercaspervalidator.com/.well-known/casper/account-info.casper.json`)
+  * (If your validator website is at https://mysupercaspervalidator.com, then your account info file should be publicly reachable at `https://mysupercaspervalidator.com/.well-known/casper/account-info.casper.json`)
 
 ## Install the prerequisites
 
@@ -27,7 +27,7 @@ sudo apt install casper-client jq
 
 ## Set the environment variables
 
-Please set the following environment variables, which are reused across the instructions:
+Please set the following environment variables, which are reused across the instructions below:
 
 ```
 NODE_ADDRESS=127.0.0.1
@@ -40,7 +40,7 @@ The values provided above assume that you are running commands on your Mainnet v
 
 ## Set URL for your account
 
-> **Payment:** The ```set_url``` entry point call payment should be 10 CSPR. The deploy may fail with an "Out of gas" error if a smaller amount provided. For the consecutive ```set_url``` calls the advised payment amount is 0.5 CSPR
+> **Payment:** The ```set_url``` entry point call payment should be **10 CSPR**. The deploy may fail with an "Out of gas" error if a smaller amount provided. For the consecutive ```set_url``` calls the advised payment amount is 0.5 CSPR
 
 The command below sets the top level domain URL for an account information file hosted at [https://MYSUPERCASPERVALIDATOR.COM/.well-known/casper/account-info.casper.json](https://MYSUPERCASPERVALIDATOR.COM/.well-known/casper/account-info.casper.json).
 
