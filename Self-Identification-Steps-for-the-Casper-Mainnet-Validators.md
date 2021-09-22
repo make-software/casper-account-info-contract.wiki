@@ -70,6 +70,8 @@ git clone https://github.com/make-software/casper-account-info-contract.git
 Then get the account information file content:
 
 ```
+PUBLIC_KEY=<put here your public key>
+
 cd ~/casper-account-info-contract/tools
 ./get-account-info.sh --node-address=$NODE_ADDRESS --contract-hash=$ACCOUNT_INFO_CONTRACT_HASH --public-key=$PUBLIC_KEY | jq
 ```
