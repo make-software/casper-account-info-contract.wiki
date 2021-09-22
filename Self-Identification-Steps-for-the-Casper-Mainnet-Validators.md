@@ -6,7 +6,9 @@ Follow the steps below to identify the details of your validator on the **Casper
 
 * [Right click here](https://casper-account-info-example.make.services/.well-known/casper/account-info.casper-test.json) and select `Save Link As...` (or the proper option for your Browser) to download the sample Casper Account Info Standard file.
 
-* Adapt the file to match your details, and validate it against the standard schema by pasting it into the second box here: https://www.jsonschemavalidator.net/s/ltMuxIEq
+* Adapt the file to match your details. See the [JSON Schema Specification](https://github.com/make-software/casper-account-info-standard#schema-specification) for details about the schema and the possible values for each key. 
+
+* Validate your `account-info.casper.json` file against the standard schema by pasting it into the second box here: https://www.jsonschemavalidator.net/s/ltMuxIEq
   * You should see the `No errors found. JSON validates against the schema` message at the bottom of the page.
 
 * Also make sure it passes the JSON validity checks here: https://jsonlint.com/
@@ -25,31 +27,18 @@ sudo apt update
 sudo apt install casper-client jq
 ```
 
-## Set the environment variables
-
-Please set the following environment variables, which are reused across the instructions below:
-
-```
-NODE_ADDRESS=127.0.0.1
-CHAIN_NAME=$(curl -s http://$NODE_ADDRESS:8888/status | jq -r '.chainspec_name')
-ACCOUNT_KEYS_PATH=/etc/casper/validator_keys
-ACCOUNT_INFO_CONTRACT_HASH=fb8e0215c040691e9bbe945dd22a00989b532b9c2521582538edb95b61156698
-```
-
-The values provided above assume that you are running commands on your Mainnet validator node.
-
 ## Set URL for your account
 
 > **Payment:** The ```set_url``` entry point call payment should be **10 CSPR**. The deploy may fail with an "Out of gas" error if a smaller amount provided. For the consecutive ```set_url``` calls the advised payment amount is 0.5 CSPR
 
-The command below sets the top level domain URL for an account information file hosted at [https://MYSUPERCASPERVALIDATOR.COM/.well-known/casper/account-info.casper.json](https://MYSUPERCASPERVALIDATOR.COM/.well-known/casper/account-info.casper.json).
+If you are running the command below on your mainnet node, you should be able to simply copy/paste it, other than editing the domain portion to match your domain. The example below illustrates the value to set for the top level domain URL for an account information file that is hosted at [https://MYSUPERCASPERVALIDATOR.COM/.well-known/casper/account-info.casper.json](https://MYSUPERCASPERVALIDATOR.COM/.well-known/casper/account-info.casper.json).
 
 ```bash
 sudo -u casper casper-client put-deploy \
-    --chain-name "$CHAIN_NAME" \
-    --node-address "http://$NODE_ADDRESS:7777/" \
-    --secret-key "$ACCOUNT_KEYS_PATH/secret_key.pem" \
-    --session-hash "$ACCOUNT_INFO_CONTRACT_HASH" \
+    --chain-name "casper" \
+    --node-address "http://127.0.0.1:7777/" \
+    --secret-key "/etc/casper/validator_keys/secret_key.pem" \
+    --session-hash "fb8e0215c040691e9bbe945dd22a00989b532b9c2521582538edb95b61156698" \
     --session-entry-point "set_url" \
     --payment-amount 10000000000 \
     --gas-price=1 \
@@ -73,7 +62,7 @@ Then get the account information file content:
 PUBLIC_KEY=<put here your public key>
 
 cd ~/casper-account-info-contract/tools
-./get-account-info.sh --node-address=$NODE_ADDRESS --contract-hash=$ACCOUNT_INFO_CONTRACT_HASH --public-key=$PUBLIC_KEY | jq
+./get-account-info.sh --node-address=127.0.0.1--contract-hash= fb8e0215c040691e9bbe945dd22a00989b532b9c2521582538edb95b61156698 --public-key=$PUBLIC_KEY | jq
 ```
 
 You should see the content of your account info file as the output of this command. You can now proceed to CSPR.Live to see your details displayed there: https://cspr.live/validator/YOUR-PUBLIC-KEY
