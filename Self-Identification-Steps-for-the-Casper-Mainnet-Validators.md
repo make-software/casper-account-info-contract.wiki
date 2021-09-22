@@ -4,7 +4,7 @@ Follow the steps below to identify the details of your validator on the **Casper
 
 ## Prepare your Casper Account Info Standard file
 
-* [Right click here](https://casper-account-info-example.make.services/.well-known/casper/account-info.casper-test.json) and select `Save Link As...` (or the proper option for your Browser) to download the sample Casper Account Info Standard file.
+* [Right click here](https://casper-account-info-example.make.services/.well-known/casper/account-info.casper.json) and select `Save Link As...` (or the proper option for your Browser) to download the sample Casper Account Info Standard file.
 
 * Adapt the file to match your details. See the [JSON Schema Specification](https://github.com/make-software/casper-account-info-standard#schema-specification) for details about the schema and the possible values for each key. 
 
