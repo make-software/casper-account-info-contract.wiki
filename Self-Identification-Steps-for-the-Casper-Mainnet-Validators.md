@@ -59,10 +59,8 @@ git clone https://github.com/make-software/casper-account-info-contract.git
 Then get the account information file content:
 
 ```
-PUBLIC_KEY=<put here your public key>
-
 cd ~/casper-account-info-contract/tools
-./get-account-info.sh --node-address=127.0.0.1--contract-hash= fb8e0215c040691e9bbe945dd22a00989b532b9c2521582538edb95b61156698 --public-key=$PUBLIC_KEY | jq
+./get-account-info.sh --node-address=127.0.0.1 --contract-hash=fb8e0215c040691e9bbe945dd22a00989b532b9c2521582538edb95b61156698 --public-key=$(sudo -u casper cat /etc/casper/validator_keys/public_key_hex) | jq
 ```
 
 You should see the content of your account info file as the output of this command. You can now proceed to CSPR.Live to see your details displayed there: https://cspr.live/validator/YOUR-PUBLIC-KEY
