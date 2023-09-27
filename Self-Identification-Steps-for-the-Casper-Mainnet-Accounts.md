@@ -103,7 +103,6 @@ sudo -u casper casper-client put-deploy \
     --session-hash "$ACCOUNT_INFO_CONTRACT_HASH" \
     --session-entry-point "set_url" \
     --payment-amount 10000000000 \
-    --gas-price=1 \
     --session-arg=url:"string='https://MYSUPERCASPERVALIDATOR.COM'"
 ```
 
