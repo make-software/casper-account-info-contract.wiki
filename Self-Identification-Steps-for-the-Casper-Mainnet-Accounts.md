@@ -39,7 +39,7 @@ We will use `jq` to process JSON responses from API later in the process.
 Execute the following in order to add the Casper repository to `apt` in Ubuntu.
 
 ```
-echo "deb https://repo.casperlabs.io/releases" bionic main | sudo tee -a /etc/apt/sources.list.d/casper.list
+echo "deb https://repo.casperlabs.io/releases" focal main | sudo tee -a /etc/apt/sources.list.d/casper.list
 curl -O https://repo.casperlabs.io/casper-repo-pubkey.asc
 sudo apt-key add casper-repo-pubkey.asc
 sudo apt update
@@ -93,7 +93,7 @@ ACCOUNT_INFO_CONTRACT_HASH=fb8e0215c040691e9bbe945dd22a00989b532b9c2521582538edb
 
 > **Payment:** The ```set_url``` entry point call payment should be 10 CSPR. The deploy may fail with an "Out of gas" error if a smaller amount provided. For the consecutive ```set_url``` calls the advised payment amount is 0.5 CSPR
 
-The command below sets the top level domain URL for an account information file hosted at [https://MYSUPERCASPERVALIDATOR.COM/.well-known/casper/account-info.casper.json](https://MYSUPERCASPERVALIDATOR.COM/.well-known/casper/account-info.casper.json).
+The command below sets the top level domain URL for an account information file hosted at [https://MYSUPERCASPERVALIDATOR.COM/.well-known/casper/account-info.casper.json](https://MYSUPERCASPERVALIDATOR.COM/.well-known/casper/account-info.casper.json). (Please note that the url you provide here will be prominently displayed on the block explorers as your official website, and your account's public key must exist in the JSON data either in the nodes or affiliated accounts section for it to be successfully verified by CSPR.live and other dApps in the Casper ecosystem.)
 
 ```bash
 sudo -u casper casper-client put-deploy \
